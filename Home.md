@@ -2,7 +2,7 @@
 
 O Lumina é um projeto pessoal meu para organizar a gestão financeira da igreja e facilitar o trabalho da tesouraria. Esta Wiki explica o sistema que está no repositório; ela não substitui o sistema oficial da denominação, o PROMESSA MAIS.
 
-> **Estado atual:** contas, igrejas e dados financeiros (membros, lançamentos, comprovantes, conciliações e auditoria) são persistidos em PostgreSQL. O acesso aos dados é por espaço de igreja com código de convite de 8 caracteres — sem o código, ninguém acessa dados de nenhuma igreja. A aplicação publicada: [lumina-tesouraria.vercel.app](https://lumina-tesouraria.vercel.app).
+> **Estado atual:** contas, igrejas e dados financeiros (membros, lançamentos, comprovantes, conciliações e auditoria) são persistidos em PostgreSQL. O acesso aos dados é por espaço de igreja com código de convite de 8 caracteres — sem o código, ninguém acessa dados de nenhuma igreja. A aplicação publicada: [lumina-financeiro.vercel.app](https://lumina-financeiro.vercel.app).
 
 ## Nesta Wiki
 
