@@ -2,7 +2,7 @@
 
 ## Se você só quer conhecer o projeto
 
-Não precisa baixar nada: a aplicação está publicada em [lumina-tesouraria.vercel.app](https://lumina-tesouraria.vercel.app). Crie sua conta, crie o espaço da igreja (ou entre com o código de acesso que alguém da tesouraria te passar) e comece a usar. As páginas [Funcionalidades](Funcionalidades) e [Visão geral](https://github.com/felpsoares-19/lumina/blob/main/docs/visao-geral.md) explicam o sistema sem código.
+Não precisa baixar nada: a aplicação está publicada em [lumina-financeiro.vercel.app](https://lumina-financeiro.vercel.app). Crie sua conta, crie o espaço da igreja (ou entre com o código de acesso que alguém da tesouraria te passar) e comece a usar. As páginas [Funcionalidades](Funcionalidades) e [Visão geral](https://github.com/felpsoares-19/lumina/blob/main/docs/visao-geral.md) explicam o sistema sem código.
 
 ## Requisitos (para desenvolver)
 
