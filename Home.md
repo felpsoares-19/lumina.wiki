@@ -1,8 +1,8 @@
 # Lumina
 
-O Lumina é um projeto pessoal meu para organizar a gestão financeira da igreja e facilitar o trabalho da tesouraria. Esta Wiki explica a reconstrução que está no repositório; ela não substitui o sistema oficial da denominação, o PROMESSA MAIS.
+O Lumina é um projeto pessoal meu para organizar a gestão financeira da igreja e facilitar o trabalho da tesouraria. Esta Wiki explica o sistema que está no repositório; ela não substitui o sistema oficial da denominação, o PROMESSA MAIS.
 
-> **Não use a versão atual com dados financeiros reais nem a exponha publicamente.** Os registros financeiros usam armazenamento em memória, e o cadastro público permite que a própria pessoa escolha o perfil `fechamento`. Persistência e autorização precisam ser corrigidas antes de qualquer piloto real.
+> **Estado atual:** contas, igrejas e dados financeiros (membros, lançamentos, comprovantes, conciliações e auditoria) são persistidos em PostgreSQL. O acesso aos dados é por espaço de igreja com código de convite de 8 caracteres — sem o código, ninguém acessa dados de nenhuma igreja. A aplicação publicada: [lumina-tesouraria.vercel.app](https://lumina-tesouraria.vercel.app).
 
 ## Nesta Wiki
 
@@ -21,4 +21,4 @@ O Lumina é um projeto pessoal meu para organizar a gestão financeira da igreja
 - [Resumo da API](https://github.com/felpsoares-19/lumina/blob/main/docs/api-contract.md)
 - [Roadmap detalhado](https://github.com/felpsoares-19/lumina/blob/main/docs/roadmap.md)
 
-A avaliação exploratória e suas notas descrevem uma versão anterior da interface; não são uma auditoria do código atual. Usei ferramentas de IA como apoio de consultoria para organizar a avaliação e a documentação; o projeto continua sendo pessoal e as decisões de produto são minhas.
+Usei ferramentas de IA como apoio de consultoria para organizar a avaliação e a documentação; o projeto continua sendo pessoal e as decisões de produto são minhas.

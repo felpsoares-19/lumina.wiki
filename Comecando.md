@@ -1,6 +1,10 @@
 # Começando
 
-## Requisitos
+## Se você só quer conhecer o projeto
+
+Não precisa baixar nada: a aplicação está publicada em [lumina-tesouraria.vercel.app](https://lumina-tesouraria.vercel.app). Crie sua conta, crie o espaço da igreja (ou entre com o código de acesso que alguém da tesouraria te passar) e comece a usar. As páginas [Funcionalidades](Funcionalidades) e [Visão geral](https://github.com/felpsoares-19/lumina/blob/main/docs/visao-geral.md) explicam o sistema sem código.
+
+## Requisitos (para desenvolver)
 
 Instale Node.js e npm. O repositório inclui `package-lock.json`, então prefira `npm ci` para instalar as dependências de forma reproduzível.
 
@@ -35,8 +39,9 @@ O projeto também oferece `npm run preview` para servir localmente a build do Vi
 
 `.env.example` lista as variáveis básicas. A API usa `JWT_SECRET` em produção e exige `DATABASE_URL` quando `LUMINA_STORAGE=postgres`. Não coloque valores secretos no GitHub: crie variáveis locais ou configure-as no ambiente de execução.
 
-O modo padrão `LUMINA_STORAGE=memory` usa dados sintéticos e voláteis. Mesmo no modo PostgreSQL, o banco está ligado ao cadastro de contas; as operações financeiras ainda ficam em memória. Não use dados reais.
+- `LUMINA_STORAGE=memory` (padrão em desenvolvimento): tudo roda em memória com dados sintéticos e voláteis.
+- `LUMINA_STORAGE=postgres`: contas, igrejas e o estado financeiro de cada igreja são gravados no PostgreSQL.
 
 ## Verificação local registrada
 
-No checkout baseado no commit de cadastro de contas do Vibe, `npm test` passou com 14 testes e `npm run build` foi concluído. Isso comprova apenas a suíte e a build locais daquele checkout; não valida persistência financeira, segurança em produção ou deployment na Vercel.
+No checkout mais recente, `npm test` passou com 15 testes e `npm run build` foi concluído. Isso comprova a suíte e a build locais daquele checkout; a validação do deployment na Vercel com variáveis configuradas ainda precisa ser feita.

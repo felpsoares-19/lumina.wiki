@@ -14,15 +14,17 @@ O frontend usa Vite em `localhost:5173`; chamadas `/api` são encaminhadas para 
 
 ## Armazenamento
 
-Há uma distinção essencial no código atual:
+Quando `LUMINA_STORAGE=postgres`, tudo é persistido no PostgreSQL:
 
-- **Contas de usuário:** quando `LUMINA_STORAGE=postgres`, o módulo de storage usa PostgreSQL para a tabela de usuários e autenticação.
-- **Dados financeiros:** membros, lançamentos, comprovantes, conciliações e trilha de auditoria ainda usam uma store em memória com dados sintéticos. Não são persistidos no PostgreSQL.
+- `lumina_users` — contas (senha com hash bcrypt) e perfil padrão (`tesoureira` ou `fechamento`).
+- `lumina_churches` — espaço de cada igreja, com o código de acesso único de 8 caracteres.
+- `lumina_memberships` — vínculo entre usuários e igrejas, com o papel exercido no espaço.
+- `lumina_state` — snapshot JSONB do estado financeiro de cada igreja (membros, lançamentos, comprovantes, conciliações, trilha de auditoria), gravado após cada operação de escrita.
 
-Por isso, os dados financeiros podem desaparecer ao reiniciar e não são compartilhados com segurança entre instâncias serverless. Configurar `DATABASE_URL` não resolve essa lacuna por si só.
+Em modo `memory` (desenvolvimento e testes), as mesmas estruturas vivem em arrays com dados sintéticos. Como o snapshot financeiro é por igreja, escritas simultâneas muito próximas de duas pessoas diferentes podem se sobrepor — aceitável para o tamanho do uso atual, mas é um limite conhecido.
 
 ## Variáveis
 
 As variáveis presentes no exemplo são `DATABASE_URL`, `JWT_SECRET` e `LUMINA_STORAGE`. A API também aceita `PORT` para a porta de desenvolvimento. Consulte [.env.example](https://github.com/felpsoares-19/lumina/blob/main/.env.example) e não publique valores secretos.
 
-A existência de `vercel.json` não comprova que o deployment ou as variáveis da Vercel estejam corretos. O estado remoto precisa ser validado separadamente.
+A existência de `vercel.json` não comprova que o deployment ou as variáveis da Vercel estejam corretos; sem `JWT_SECRET` a API retorna 503 de propósito, em vez de subir sem segredo.
